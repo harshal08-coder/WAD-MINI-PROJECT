@@ -1,0 +1,18 @@
+{
+  "name": "medistore-pharmacy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MediStore — offline-friendly pharmacy inventory, billing and sales app with a secure Node/Express authentication backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0"
+  }
+}
