@@ -12,6 +12,20 @@
   const AUTH_CHANNEL_NAME = 'medistore_auth';
   const MAX_KNOWN_ACCOUNTS = 8;
 
+  // Hosted demo builds can define window.MEDISTORE_BASE_PATH (for example
+  // "/WAD-MINI-PROJECT/") before this script loads so post-login redirects
+  // stay inside the sub-folder. The standard Node deployment uses "/".
+  const BASE_PATH = (() => {
+    const raw = typeof global.MEDISTORE_BASE_PATH === 'string' && global.MEDISTORE_BASE_PATH.trim()
+      ? global.MEDISTORE_BASE_PATH.trim()
+      : '/';
+    return raw.endsWith('/') ? raw : `${raw}/`;
+  })();
+
+  function homePath() {
+    return BASE_PATH;
+  }
+
   /* ----- Local storage helpers (storage may be blocked in private modes) ----- */
   function readLocal(key) {
     try {
@@ -304,12 +318,15 @@
 
   /* ----- Redirect safety ----- */
   function sanitizeNext(raw) {
-    if (typeof raw !== 'string') return '/';
+    const home = homePath();
+    if (typeof raw !== 'string') return home;
     const value = raw.trim();
-    if (value === '/' || value === 'index.html' || value === '/index.html') return '/';
-    if (/^\/index\.html(?:[?#][A-Za-z0-9_\-./?=&%#]*)?$/.test(value)) return value;
-    if (/^index\.html(?:[?#][A-Za-z0-9_\-./?=&%#]*)?$/.test(value)) return `/${value}`;
-    return '/';
+    const relative = value.startsWith(home)
+      ? value.slice(home.length)
+      : value.replace(/^\/+/, '');
+    if (relative === '' || relative === './' || relative === 'index.html') return home;
+    if (/^index\.html(?:[?#][A-Za-z0-9_\-./?=&%#]*)?$/.test(relative)) return `${home}${relative}`;
+    return home;
   }
 
   function getNextFromQuery(search) {
@@ -350,6 +367,7 @@
     removeKnownAccount,
     clearKnownAccounts,
     formatLastSignIn,
+    homePath,
     sanitizeNext,
     getNextFromQuery,
     withQuery

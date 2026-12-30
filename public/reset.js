@@ -38,7 +38,7 @@
   const params = new URLSearchParams(window.location.search);
   const token = params.get('token') || '';
   const nextPath = Auth ? Auth.getNextFromQuery() : '/';
-  const nextParam = nextPath !== '/' ? nextPath : '';
+  const nextParam = Auth && nextPath !== Auth.homePath() ? nextPath : '';
   let isSubmitting = false;
   let isReady = false;
 

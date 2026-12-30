@@ -32,7 +32,7 @@
 
   const params = new URLSearchParams(window.location.search);
   const nextPath = Auth ? Auth.getNextFromQuery() : '/';
-  const nextParam = nextPath !== '/' ? nextPath : '';
+  const nextParam = Auth && nextPath !== Auth.homePath() ? nextPath : '';
   const defaultSubmitLabel = 'Create my account';
   let isSubmitting = false;
 

@@ -27,7 +27,7 @@
   const yearEl = $('#forgot-year');
 
   const nextPath = Auth ? Auth.getNextFromQuery() : '/';
-  const nextParam = nextPath !== '/' ? nextPath : '';
+  const nextParam = Auth && nextPath !== Auth.homePath() ? nextPath : '';
   const params = new URLSearchParams(window.location.search);
   let isSubmitting = false;
 

@@ -30,7 +30,7 @@
 
   const params = new URLSearchParams(window.location.search);
   const nextPath = Auth ? Auth.getNextFromQuery() : '/';
-  const nextParam = nextPath !== '/' ? nextPath : '';
+  const nextParam = Auth && nextPath !== Auth.homePath() ? nextPath : '';
 
   let accounts = [];
   let selectedEmail = '';
