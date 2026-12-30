@@ -19,7 +19,11 @@ const docsDir = path.join(root, 'docs');
 const shimSource = path.join(root, 'scripts', 'pages', 'demo-shim.js');
 
 // Human-facing assets already kept in docs/ are preserved between builds.
-const KEEP_IN_DOCS = new Set(['medistore-structure-overview.png', 'medistore-simple-overview.png']);
+const KEEP_IN_DOCS = new Set([
+  'medistore-structure-overview.png',
+  'medistore-simple-overview.png',
+  'login-page-preview.png'
+]);
 
 function resetDocs() {
   fs.mkdirSync(docsDir, { recursive: true });
